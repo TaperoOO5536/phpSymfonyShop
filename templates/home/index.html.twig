@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Welcome to the Shop</h1>
+
+    <h2>New Products</h2>
+    {% for product in newProducts %}
+        <p>{{ product.name }} - ${{ product.price }} <a href="{{ path('cart_add', {'id': product.id}) }}">Add to Cart</a></p>
+    {% endfor %}
+
+    <h2>Sale Products</h2>
+    {% for product in saleProducts %}
+        <p>{{ product.name }} - ${{ product.price }} <a href="{{ path('cart_add', {'id': product.id}) }}">Add to Cart</a></p>
+    {% endfor %}
+
+    <h2>Top Products</h2>
+    {% for product in topProducts %}
+        <p>{{ product.name }} - ${{ product.price }} <a href="{{ path('cart_add', {'id': product.id}) }}">Add to Cart</a></p>
+    {% endfor %}
+{% endblock %}

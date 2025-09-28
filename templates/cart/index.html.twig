@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Cart</h1>
+    <table>
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total</th>
+            <th>Actions</th>
+        </tr>
+        {% for item in cartItems %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>${{ item.product.price }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>${{ (item.product.price * item.quantity)|number_format(2) }}</td>
+                <td><a href="{{ path('cart_remove', {'id': item.product.id}) }}">Remove</a></td>
+            </tr>
+        {% endfor %}
+    </table>
+    <a href="{{ path('order_create') }}">Proceed to Checkout</a>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Checkout</h1>
+    {% for flash in app.flashes('error') %}
+        <div class="alert alert-danger">{{ flash }}</div>
+    {% endfor %}
+    {% for flash in app.flashes('success') %}
+        <div class="alert alert-success">{{ flash }}</div>
+    {% endfor %}
+    {{ form_start(form) }}
+        {{ form_row(form.status) }}
+        <h3>Order Summary</h3>
+        <table>
+            <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+            </tr>
+            {% for productId, quantity in cart %}
+                {% set product = app.repository('App\\Entity\\Product').find(productId) %}
+                {% if product %}
+                    <tr>
+                        <td>{{ product.name }}</td>
+                        <td>${{ product.price }}</td>
+                        <td>{{ quantity }}</td>
+                        <td>${{ (product.price * quantity)|number_format(2) }}</td>
+                    </tr>
+                {% endif %}
+            {% endfor %}
+        </table>
+        <button type="submit">Place Order</button>
+    {{ form_end(form) }}
+{% endblock %}
